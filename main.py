@@ -16,7 +16,12 @@ ENTRY = (
 
 
 def check_entry(text):
-    """Self-check gate: the sealed scorer's validity rule, applied locally."""
+    """Self-check gate: the sealed scorer's validity rule, applied locally.
+
+    The gate is strict on purpose: the scorer gives Valid 1 only to UTF-8
+    text of 1 to 280 characters that is not only white space, so the entry
+    is rejected here first if it ever drifts outside those bounds.
+    """
     if not isinstance(text, str):
         raise ValueError("entry is not text")
     if not (1 <= len(text) <= 280):
